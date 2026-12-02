@@ -1,7 +1,10 @@
 [gd_scene format=3 uid="uid://dxdruipc33wlg"]
 
+[ext_resource type="Script" uid="uid://uahjli8tncwk" path="res://node_2d.gd" id="1_q6r6c"]
 [ext_resource type="Texture2D" uid="uid://daok7ovxoluxu" path="res://game/assets/Pet Cats Pack/Cat-1/Cat-1-Idle.png" id="1_wtcfe"]
 [ext_resource type="Script" uid="uid://buwcixk7aahtf" path="res://animated_sprite_2d.gd" id="2_0e48y"]
+[ext_resource type="Texture2D" uid="uid://b1u14fc5odaqd" path="res://game/assets/Pet Cats Pack/Cat-1/Cat-1-Itch.png" id="2_0hol4"]
+[ext_resource type="Texture2D" uid="uid://dpuhickf8n887" path="res://game/assets/Pet Cats Pack/Cat-1/Cat-1-Walk.png" id="3_q6r6c"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_0e48y"]
 atlas = ExtResource("1_wtcfe")
@@ -43,6 +46,46 @@ region = Rect2(400, 0, 50, 50)
 atlas = ExtResource("1_wtcfe")
 region = Rect2(450, 0, 50, 50)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_x0ka3"]
+atlas = ExtResource("2_0hol4")
+region = Rect2(0, 0, 50, 50)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0h7mo"]
+atlas = ExtResource("2_0hol4")
+region = Rect2(50, 0, 50, 50)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nr8wp"]
+atlas = ExtResource("3_q6r6c")
+region = Rect2(0, 0, 50, 50)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d2bti"]
+atlas = ExtResource("3_q6r6c")
+region = Rect2(50, 0, 50, 50)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ta5nu"]
+atlas = ExtResource("3_q6r6c")
+region = Rect2(100, 0, 50, 50)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_flf07"]
+atlas = ExtResource("3_q6r6c")
+region = Rect2(150, 0, 50, 50)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_k73cj"]
+atlas = ExtResource("3_q6r6c")
+region = Rect2(200, 0, 50, 50)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rjqkl"]
+atlas = ExtResource("3_q6r6c")
+region = Rect2(250, 0, 50, 50)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fs4d3"]
+atlas = ExtResource("3_q6r6c")
+region = Rect2(300, 0, 50, 50)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7vxoj"]
+atlas = ExtResource("3_q6r6c")
+region = Rect2(350, 0, 50, 50)
+
 [sub_resource type="SpriteFrames" id="SpriteFrames_qts31"]
 animations = [{
 "frames": [{
@@ -79,24 +122,65 @@ animations = [{
 "loop": 1,
 "name": &"idle",
 "speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_x0ka3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0h7mo")
+}],
+"loop": 1,
+"name": &"itch",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nr8wp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_d2bti")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ta5nu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_flf07")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_k73cj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rjqkl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fs4d3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7vxoj")
+}],
+"loop": 1,
+"name": &"walk",
+"speed": 5.0
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_0e48y"]
-size = Vector2(172, 113)
+size = Vector2(156, 110)
 
 [node name="Node2D" type="Node2D" unique_id=1965937885]
+script = ExtResource("1_q6r6c")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1734541201]
 texture_filter = 1
 position = Vector2(128, 128)
-scale = Vector2(8, 8)
+scale = Vector2(6.5, 6.5)
 sprite_frames = SubResource("SpriteFrames_qts31")
 animation = &"idle"
-frame_progress = 0.59309804
+frame_progress = 0.20099148
 script = ExtResource("2_0e48y")
 
 [node name="Area2D" type="Area2D" parent="." unique_id=408356084]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1965794184]
-position = Vector2(124, 128.5)
+position = Vector2(122, 130)
 shape = SubResource("RectangleShape2D_0e48y")
