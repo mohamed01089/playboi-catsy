@@ -1,8 +1,8 @@
 extends AnimatedSprite2D
 
 # seconds between itch episodes (random in this range)
-const ITCH_MIN := 5.0
-const ITCH_MAX := 10.0
+const ITCH_MIN := 10.0
+const ITCH_MAX := 25.0
 
 # how many times the itch animation repeats per episode
 const REPEAT_MIN := 3
