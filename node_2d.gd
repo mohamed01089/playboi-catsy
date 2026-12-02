@@ -5,9 +5,9 @@ extends Node2D
 @onready var meow_player: AudioStreamPlayer = $MeowPlayer
 @onready var purr_player: AudioStreamPlayer = $PurrPlayer
 
-const ART_FACES_RIGHT := true   # false if your cat art faces left
-const EDGE_OVERSHOOT := 50      # px the window may hang past the screen edge
-const CLICK_MAX_MOVE := 5.0     # px the mouse may move and still count as a click
+const flip_cat_horizontally := true
+const edge_tolerancing := 50      # pxs the window may hang past the screen edge
+const CLICK_MAX_MOVE := 5.0     # pxs the mouse may move and still count as a click
 
 const GLIDE_FRICTION := 900.0   # lower = slides longer after you let go
 const FOLLOW_SPEED := 220.0
@@ -241,7 +241,7 @@ func _apply_velocity(delta: float) -> void:
 func _pos_limits(ref: Vector2i) -> Rect2:
 	var rect := _usable_rect(ref)
 	var win := Vector2(DisplayServer.window_get_size())
-	var over := Vector2(EDGE_OVERSHOOT, EDGE_OVERSHOOT)
+	var over := Vector2(edge_tolerancing, edge_tolerancing)
 	var min_p := rect.position - over
 	var max_p := rect.end - win + over
 	return Rect2(min_p, max_p - min_p)
@@ -263,7 +263,7 @@ func _update_animation() -> void:
 
 	var speed := velocity.length()
 	if abs(velocity.x) > 10.0:
-		sprite.flip_h = (velocity.x < 0.0) == ART_FACES_RIGHT
+		sprite.flip_h = (velocity.x < 0.0) == flip_cat_horizontally
 	if speed > 15.0:
 		if sprite.animation != "walk":
 			sprite.speed_scale = 1.0
@@ -312,7 +312,7 @@ func _process_food(delta: float) -> void:
 			food_state = Food.EATING
 			velocity = Vector2.ZERO
 			if abs(bowl_center.x - cat_center.x) > 5.0:
-				sprite.flip_h = (bowl_center.x < cat_center.x) == ART_FACES_RIGHT
+				sprite.flip_h = (bowl_center.x < cat_center.x) == flip_cat_horizontally
 		return
 
 	# eating

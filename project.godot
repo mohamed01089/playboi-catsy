@@ -13,6 +13,7 @@ config_version=5
 config/name="playboi-catsy"
 run/main_scene="uid://dxdruipc33wlg"
 config/features=PackedStringArray("4.7", "GL Compatibility")
+boot_splash/show_image=false
 config/icon="res://icon.svg"
 
 [display]

@@ -165,7 +165,7 @@ animations = [{
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_0e48y"]
-size = Vector2(156, 110)
+size = Vector2(166, 118)
 
 [node name="Node2D" type="Node2D" unique_id=1965937885]
 script = ExtResource("1_q6r6c")
@@ -176,13 +176,13 @@ position = Vector2(128, 128)
 scale = Vector2(6.5, 6.5)
 sprite_frames = SubResource("SpriteFrames_qts31")
 animation = &"idle"
-frame_progress = 0.5911843
+frame_progress = 0.2887259
 script = ExtResource("2_0e48y")
 
 [node name="Area2D" type="Area2D" parent="." unique_id=408356084]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1965794184]
-position = Vector2(122, 130)
+position = Vector2(128, 129)
 shape = SubResource("RectangleShape2D_0e48y")
 
 [node name="PurrPlayer" type="AudioStreamPlayer" parent="." unique_id=1241521922]
